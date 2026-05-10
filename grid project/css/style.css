@@ -1,0 +1,213 @@
+﻿:root {
+  --bg: #0f172a;
+  --surface: #111827;
+  --surface-soft: #1f2937;
+  --surface-muted: #334155;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent: #7c3aed;
+  --accent-soft: #8b5cf6;
+  --card-radius: 36px;
+  --shadow: 0 35px 80px rgba(15, 23, 42, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.28), transparent 35%),
+              radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 28%),
+              linear-gradient(180deg, #08122a 0%, #0b152e 100%);
+  color: var(--text);
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.testimonial-grid {
+  display: grid;
+   grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-span-2 {
+    grid-column: span 1;
+  }
+}
+
+.testimonial-card {
+  border-radius: var(--card-radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.card-highlight {
+  background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
+}
+
+.card-highlight::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.card-secondary {
+  background: #111827;
+}
+
+.card-light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.card-light .card-avatar {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.card-light h3,
+.card-light p,
+.card-light .card-title p,
+.card-light .card-header p {
+  color: #334155;
+}
+
+.black-text p:last-of-type {
+  background: #f8fafc;
+  color: #000000;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.card-badge,
+.card-header p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card-badge {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 24px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.card-avatar {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.small-avatar {
+  width: 56px;
+  height: 56px;
+}
+
+.card-title h2,
+.card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.card-title p,
+.card-header p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+}
+
+.testimonial-card h3 {
+  margin: 0 0 18px;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.card-secondary h3 {
+  color: #f8fafc;
+}
+
+.testimonial-card p {
+  margin: 0;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+}
+
+@media (min-width: 880px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+
+  .card-highlight {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 24px 16px 40px;
+  }
+
+  .testimonial-card {
+    padding: 28px;
+  }
+}
